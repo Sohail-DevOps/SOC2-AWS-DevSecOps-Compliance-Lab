@@ -78,6 +78,19 @@ pipeline {
             }
         }
     }
+      stage('Upload Security Evidence to S3') {
+          steps {
+              sh '''
+                  aws s3 cp evidence/ \
+                    s3://soc2-bucket-evidence/build-${BUILD_NUMBER}/ \
+                    --recursive \
+                    --only-show-errors
+    
+                  echo "Security evidence uploaded successfully."
+            '''
+        }
+    }
+    
 
     post {
         always {
