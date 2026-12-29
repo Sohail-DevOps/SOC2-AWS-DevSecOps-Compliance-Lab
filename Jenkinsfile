@@ -1,3 +1,4 @@
+```groovy
 pipeline {
     agent any
 
@@ -8,6 +9,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'soc2-compliance-lab'
+        S3_BUCKET = 'soc2-bucket-evidence'
     }
 
     stages {
@@ -77,20 +79,20 @@ pipeline {
                 '''
             }
         }
-    }
-      stage('Upload Security Evidence to S3') {
-          steps {
-              sh '''
-                  aws s3 cp evidence/ \
-                    s3://soc2-bucket-evidence/build-${BUILD_NUMBER}/ \
-                    --recursive \
-                    --only-show-errors
-    
-                  echo "Security evidence uploaded successfully."
-            '''
+
+        stage('Upload Security Evidence to S3') {
+            steps {
+                sh '''
+                    aws s3 cp evidence/ \
+                      s3://${S3_BUCKET}/build-${BUILD_NUMBER}/ \
+                      --recursive \
+                      --only-show-errors
+
+                    echo "Security evidence uploaded successfully."
+                '''
+            }
         }
     }
-    
 
     post {
         always {
@@ -108,3 +110,4 @@ pipeline {
         }
     }
 }
+```
