@@ -15,7 +15,5 @@ USER appuser
 
 EXPOSE 5000
 
-RUN useradd --no-create-home appuser
-
 
 CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app.app:app"]
